@@ -509,11 +509,11 @@ Cooling variations
 
              Directory name: ``Thermal_oxygenNEQ``
 
-             Pipeline plots: `L50m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m6/Thermal_equilibrium/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_equilibrium/z0/>`__
+             Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_equilibrium/z0/>`__ · `L50m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m6/Thermal_equilibrium/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_equilibrium/z0/>`__
 
           Non-equil. Chemistry incl. O for H2
      - ❌
-     - ❌
+     - ✅
      - ✅
      - ✅
    * - .. dropdown:: Full non-equilibrium chemistry
@@ -703,6 +703,19 @@ Additional variations
              Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_equalNdm/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_equalNdm/z0/>`__
 
           Equal number of dark matter and gas particles
+     - ✅
+     - ✅
+     - ❌
+     - ✅
+   * - .. dropdown:: NoDiffusion
+
+          .. container:: run-dir
+
+             Directory name: ``Thermal_noDiffusion``
+
+             Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_noDiffusion/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_noDiffusion/z0/>`__
+
+          No turbulent diffusion
      - ✅
      - ✅
      - ❌
