@@ -136,3 +136,37 @@ They can be opened using ``swiftsimio``.
 
 The script to generate these catalogues `can be found in the SOAP repository <https://github.com/SWIFTSIM/SOAP/blob/master/scripts/COLIBRE/compute_history_properties.sh>`__.
 
+.. _soap_descendant_info:
+
+SOAP-DescendantInfo
+-------------------
+
+In the current SOAP catalogues ``soap.descendant_index`` only follows the main progenitor branch
+(see :ref:`issues_descendant_merger_info`), and both ``soap.progenitor_index`` and ``soap.descendant_index``
+are incorrect for some subhalos in a small number of snapshots (see :ref:`issues_progenitor_descendant_index_order`).
+We provide catalogues containing the corrected ``SOAP/ProgenitorIndex``, and the updated ``SOAP/DescendantIndex``
+and ``SOAP/DescendantType``, for every snapshot.
+``SOAP/ProgenitorIndex`` points to the subhalo with the same ``TrackId`` in the previous snapshot, and is -1 if
+that subhalo is not resolved in the previous snapshot.
+If a subhalo survives to the next snapshot then ``SOAP/DescendantIndex`` points to the subhalo with the same ``TrackId``.
+If it disrupts or sinks then it points to the subhalo which it merged with, as identified by HBT-HERONS.
+``SOAP/DescendantType`` indicates what happened to the subhalo between this snapshot and the next:
+
+* 0 - The subhalo survives.
+* 1 - The subhalo disrupts.
+* 2 - The subhalo sinks.
+* 3 - The subhalo disrupts or sinks, but there is no descendant since the majority of its most bound particles are not bound to any subhalo. ``SOAP/DescendantIndex`` is -1.
+* -1 - This is the final snapshot. ``SOAP/DescendantIndex`` is -1.
+
+A full description is given in :ref:`footnote 30 <footnote-30>` of the SOAP property table.
+
+The catalogues can be found in ``/cosma8/data/dp004/dc-mcgi1/COLIBRE/SOAP-DescendantInfo``, and are named ``SOAP-DescendantInfo/descendant_info_XXXX.hdf5``.
+They have the same ordering as the standard SOAP catalogues, and contain ``InputHalos/HBTplus/TrackId`` and ``InputHalos/HaloCatalogueIndex`` for matching.
+They can be opened using ``swiftsimio``.
+The script to generate these catalogues `can be found in the SOAP repository <https://github.com/SWIFTSIM/SOAP/blob/master/scripts/COLIBRE/compute_descendant_info.sh>`__.
+
+An example of using ``SOAP/ProgenitorIndex`` to follow the main progenitor branch of a subhalo is given in
+:doc:`../tools/examples/mass_evolution`, and an example of using ``SOAP/DescendantIndex`` to count the
+mergers of a galaxy is given in :doc:`../tools/examples/merger_history`. An example of following
+a population of satellites forward in time to determine their fate is given in :doc:`../tools/examples/descendant_fate`.
+
