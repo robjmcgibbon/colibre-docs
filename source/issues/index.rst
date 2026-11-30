@@ -358,6 +358,32 @@ description of ``AveragedStarFormationRate``. The updated version ends with
 the averaging window."
 The size of this effect is shown in :ref:`extra_info_avg_sfr_stars`.
 
+.. _issues_so_spin_parameter:
+
+*Spin parameter normalisation for spherical overdensities*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SOAP property ``SpinParameter`` follows the definition of
+:ref:`Bullock et al. (2001) <footnote-10>`, which normalises the angular momentum
+by the circular velocity at the halo radius, :math:`v_{\rm{}circ}(R) = \sqrt{GM/R}`.
+In older SOAP catalogues the spherical overdensity values were instead normalised by
+the maximum circular velocity, :math:`v_{\rm{}max}`, which is reached well inside
+the SO radius. This biases the spin parameter of SO apertures low by a factor
+:math:`v_{\rm{}circ}(R_{\rm{}SO}) / v_{\rm{}max}`, which depends on the halo
+concentration. The values for bound subhalos are unaffected, since there the
+radius used is the one at which :math:`v_{\rm{}max}` is reached.
+Catalogues with the updated values can be identified by checking the
+description of ``SpinParameter``. The updated version reads "Bullock et al. (2001)
+spin parameter, normalised by the circular velocity at the halo radius."
+Values from older catalogues can be corrected by rescaling as
+
+.. math::
+
+   \lambda{}_{\rm{}new} = \lambda{}_{\rm{}old} \, \frac{v_{\rm{}max}}{\sqrt{G M_{\rm{}SO} / R_{\rm{}SO}}},
+
+where :math:`v_{\rm{}max}`, :math:`M_{\rm{}SO}` and :math:`R_{\rm{}SO}` are the
+``MaximumCircularVelocity``, ``TotalMass`` and ``SORadius`` of the same SO aperture.
+
 *Missing energies for DMO runs*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

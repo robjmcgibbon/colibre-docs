@@ -342,7 +342,7 @@ Dark matter only properties
           * **Compression:** :math:`1.36693{\rm{}e}10 \rightarrow{} 1.367{\rm{}e}10`
      - general
      - :avail:`BS` :unavail:`ES` :unavail:`IS` :unavail:`EP` :avail:`SO`
-     - Bullock et al. (2001) spin parameter. `[10] <footnote-10_>`_
+     - Bullock et al. (2001) spin parameter, normalised by the circular velocity at the halo radius. See :ref:`issues_so_spin_parameter`. `[10] <footnote-10_>`_
    * - .. dropdown:: ``total_inertia_tensor_noniterative``
 
           * **HDF5 name:** ``TotalInertiaTensorNoniterative``
@@ -2558,12 +2558,15 @@ Other velocity dispersion definitions can be derived from this general form. The
 
 .. math::
 
-   \lambda{} = \frac{|\vec{L}_{\rm{}tot}|}{\sqrt{2}M v_{\rm{}max} R},
+   \lambda{} = \frac{|\vec{L}_{\rm{}tot}|}{\sqrt{2}M v_{\rm{}circ}(R) R},
 
-where :math:`L_{tot}` is the total angular momentum of all particles within radius :math:`R`, and :math:`M` their 
-total mass. The angular momentum is computed relative to the halo centre and the total centre of mass 
-velocity. Since subhalos do not have a natural radius associated with them, we use the radius where the softened
-:math:`v_{max}` is reached.
+where :math:`L_{tot}` is the total angular momentum of all particles within radius :math:`R`, :math:`M` their
+total mass, and :math:`v_{circ}(R) = \sqrt{GM/R}` the circular velocity at :math:`R`. The angular momentum is
+computed relative to the halo centre and the total centre of mass velocity. For spherical overdensities :math:`R` is
+the SO radius, so that :math:`\lambda{} = |\vec{L}_{\rm{}tot}| / \sqrt{2GM^3R}`. Since subhalos do not have a natural
+radius associated with them, we use the radius where the softened :math:`v_{max}` is reached, in which case
+:math:`v_{circ}(R) = v_{max}`.
+Older SOAP catalogues normalised the spherical overdensity values by :math:`v_{max}`, see :ref:`issues_so_spin_parameter`.
 
 .. _footnote-11:
 
