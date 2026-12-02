@@ -26,6 +26,7 @@ useful when analysing the COLIBRE simulations.
 * :doc:`soap` - Produce custom SOAP catalogues
 * :doc:`specwizard` - Compute quasar absorption spectra
 * :doc:`topsy` - GPU visualisation of simulations
+* `colibre-skirt <https://github.com/andreagebek/colibre-skirt/>`__ - Running the `SKIRT <https://skirt.ugent.be/>`__ radiative transfer code on COLIBRE galaxies
 
 Additional examples
 ~~~~~~~~~~~~~~~~~~~
