@@ -1,5 +1,5 @@
-Variation runs
-==============
+Model variations
+================
 
 The following table provides a list of model variation runs,
 which are simulations where specific subgrid parameters
@@ -716,6 +716,50 @@ Additional variations
              Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_noDiffusion/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_noDiffusion/z0/>`__
 
           No turbulent diffusion
+     - ✅
+     - ✅
+     - ❌
+     - ✅
+
+Known issues fixed
+------------------
+
+These runs use the fiducial thermal AGN model, but with bugs in the simulation code fixed.
+They can be compared with the fiducial ``Thermal`` run of the same box size and
+resolution to check whether the bugs affect your own application.
+
+.. list-table::
+   :widths: 40 15 15 15 15
+   :width: 100%
+   :header-rows: 1
+
+   * - Simulation Name
+     - L12m5
+     - L25m6
+     - L50m6
+     - L50m7
+   * - .. dropdown:: BugfixDust
+
+          .. container:: run-dir
+
+             Directory name: ``Thermal_bugfixDust``
+
+             Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_bugfix/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_bugfix/z0/>`__
+
+          Only the bugs in the dust model fixed
+     - ✅
+     - ✅
+     - ❌
+     - ✅
+   * - .. dropdown:: BugfixAll
+
+          .. container:: run-dir
+
+             Directory name: ``Thermal_bugfixAll``
+
+             Pipeline plots: `L25m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L025m6/Thermal_bugfix/z0/>`__ · `L50m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/variation_runs/L050m7/Thermal_bugfix/z0/>`__
+
+          All known bugs fixed, including those in the dust model
      - ✅
      - ✅
      - ❌
