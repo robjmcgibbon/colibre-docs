@@ -59,3 +59,13 @@ Dark matter only simulations
 For each hydrodynamical simulation, there is a corresponding DMO simulation that uses the same initial phases and the same total number of particles.
 To create the initial conditions for the DMO simulation, baryonic particles from the corresponding hydrodynamic run were converted into CDM particles.
 
+Pipeline plots
+--------------
+
+The following pipeline plots compare the fiducial simulations. Plots for the
+model variations are linked from the :doc:`variation` page.
+
+* `Resolution comparison <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/resolution/>`__:
+  the largest box available at each of the m7, m6 and m5 resolutions
+* AGN feedback comparison: thermal and hybrid AGN feedback at fixed resolution
+  (`m7 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/agn_m7/>`__ · `m6 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/agn_m6/>`__ · `m5 <https://home.strw.leidenuniv.nl/~mcgibbon/COLIBRE/documentation/pipeline/agn_m5/>`__)
