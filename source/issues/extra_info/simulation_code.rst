@@ -1,21 +1,21 @@
 :orphan:
 :nosearch:
 
-.. _extra_info_simulation_bugs:
+.. _extra_info_simulation_code:
 
-Bugs in the simulation code
-===========================
+Known issues in the simulation code
+===================================
 
-This page describes bugs that were present in the version of the SWIFT-COLIBRE
-code used for the fiducial simulations.
+This page describes known issues in the version of the SWIFT-COLIBRE code used for
+the fiducial simulations.
 
-Two variation runs were carried out with bugs fixed:
+Two variation runs were carried out with these issues fixed:
 
 .. contents::
    :local:
    :backlinks: none
 
-.. _simulation_bugs_dust:
+.. _simulation_code_dust:
 
 Dust model
 ----------
@@ -59,7 +59,7 @@ timescale a factor of 4 longer than intended. In the bugfix runs the parameter
 4 to keep the calibrated timescale, so they have the same coagulation timescale as
 the fiducial runs.
 
-.. _simulation_bugs_hii:
+.. _simulation_code_hii:
 
 HII regions
 -----------
@@ -70,12 +70,12 @@ instead of the average over the upcoming 2 Myr. For the first build this interva
 has zero length, so the luminosity was zero and star particles had no HII region
 for approximately the first 2 Myr after they formed.
 
-.. _simulation_bugs_bh:
+.. _simulation_code_bh:
 
 Black hole mergers
 ------------------
 
-These bugs are present in both the thermal and hybrid AGN models.
+These issues are present in both the thermal and hybrid AGN models.
 
 Merger criterion
 ~~~~~~~~~~~~~~~~
@@ -92,7 +92,7 @@ The velocity of the remnant was computed by dividing the total momentum of the t
 black holes by the mass of the remnant after subtracting the mass lost to
 gravitational waves, instead of by the total mass before the merger.
 
-.. _simulation_bugs_hybrid:
+.. _simulation_code_hybrid:
 
 Hybrid AGN model
 ----------------
