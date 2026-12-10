@@ -9,8 +9,6 @@ Known issues in the simulation code
 This page describes known issues in the version of the SWIFT-COLIBRE code used for
 the fiducial simulations.
 
-Two variation runs were carried out with these issues fixed:
-
 .. contents::
    :local:
    :backlinks: none
