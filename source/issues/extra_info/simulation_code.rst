@@ -13,6 +13,28 @@ the fiducial simulations.
    :local:
    :backlinks: none
 
+.. _simulation_code_bh:
+
+Black hole mergers
+------------------
+
+These issues are present in both the thermal and hybrid AGN models.
+
+Merger criterion
+~~~~~~~~~~~~~~~~
+
+Two black holes can only merge if their relative velocity is below their mutual
+escape velocity. The relative velocity was in physical units, but the escape
+velocity was computed using the comoving separation of the black holes instead of
+the physical separation.
+
+Velocity of the merger remnant
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The velocity of the remnant was computed by dividing the total momentum of the two
+black holes by the mass of the remnant after subtracting the mass lost to
+gravitational waves, instead of by the total mass before the merger.
+
 .. _simulation_code_dust:
 
 Dust model
@@ -67,28 +89,6 @@ luminosity used was the average over the interval since the previous rebuild,
 instead of the average over the upcoming 2 Myr. For the first build this interval
 has zero length, so the luminosity was zero and star particles had no HII region
 for approximately the first 2 Myr after they formed.
-
-.. _simulation_code_bh:
-
-Black hole mergers
-------------------
-
-These issues are present in both the thermal and hybrid AGN models.
-
-Merger criterion
-~~~~~~~~~~~~~~~~
-
-Two black holes can only merge if their relative velocity is below their mutual
-escape velocity. The relative velocity was in physical units, but the escape
-velocity was computed using the comoving separation of the black holes instead of
-the physical separation.
-
-Velocity of the merger remnant
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The velocity of the remnant was computed by dividing the total momentum of the two
-black holes by the mass of the remnant after subtracting the mass lost to
-gravitational waves, instead of by the total mass before the merger.
 
 .. _simulation_code_hybrid:
 
