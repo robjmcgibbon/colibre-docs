@@ -95,30 +95,6 @@ gravitational waves, instead of by the total mass before the merger.
 Hybrid AGN model
 ----------------
 
-Thermal feedback energy
-~~~~~~~~~~~~~~~~~~~~~~~
-
-The energy available for thermal feedback was the sum of the contributions from
-radiation and winds in all accretion states. Only radiation should be used in the
-thin disc state, and only winds in the thick and slim disc states.
-
-Radiative efficiency
-~~~~~~~~~~~~~~~~~~~~
-
-* For the slim disc, the fitting formula was evaluated using the Eddington ratio
-  :math:`\dot{m}` where it should have used :math:`1/\dot{m}`.
-* For the thick disc, the wrong critical Eddington ratio was used when choosing
-  between the two expressions for the efficiency. The value used was the one for the
-  transition between the thick and thin disc states (``mdot_crit_ADAF``).
-
-Disc warping
-~~~~~~~~~~~~
-
-* The warp radius of the slim disc used :math:`(H/R)^{-1}` instead of
-  :math:`(H/R)^{-2}`, where :math:`H/R` is the aspect ratio of the disc.
-* The angular momentum within the warp radius was a factor of 2 too large for the
-  thick and slim discs.
-
 Black hole mergers
 ~~~~~~~~~~~~~~~~~~
 
@@ -131,3 +107,26 @@ Black hole mergers
 * When computing the mass lost to gravitational waves, the effective spin was
   normalised by :math:`(1 + q^2)^2` instead of :math:`(1 + q)^2`.
 
+Radiative efficiency
+~~~~~~~~~~~~~~~~~~~~
+
+* For the slim disc, the fitting formula was evaluated using the Eddington ratio
+  :math:`\dot{m}` where it should have used :math:`1/\dot{m}`.
+* For the thick disc, the wrong critical Eddington ratio was used when choosing
+  between the two expressions for the efficiency. The value used was the one for the
+  transition between the thick and thin disc states (``mdot_crit_ADAF``).
+
+Thermal feedback energy
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The energy available for thermal feedback was the sum of the contributions from
+radiation and winds in all accretion states. Only radiation should be used in the
+thin disc state, and only winds in the thick and slim disc states.
+
+Subgrid accretion disc
+~~~~~~~~~~~~~~~~~~~~~~
+
+* The warp radius of the slim disc used :math:`(H/R)^{-1}` instead of
+  :math:`(H/R)^{-2}`, where :math:`H/R` is the aspect ratio of the disc.
+* The angular momentum within the warp radius was a factor of 2 too large for the
+  thick and slim discs.
