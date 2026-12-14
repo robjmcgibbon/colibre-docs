@@ -37,6 +37,7 @@ common tasks.
 * :doc:`examples/plot_colours`
 * :doc:`examples/haas_environment`
 * :doc:`examples/satellite_smf`
+* :doc:`examples/host_properties`
 * :doc:`examples/mass_evolution`
 * :doc:`examples/merger_history`
 * :doc:`examples/descendant_fate`

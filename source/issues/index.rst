@@ -216,6 +216,29 @@ from certain runs, and is only available for low redshift outputs of other runs.
 However, selecting particles with ``HI/H == 0`` and ``density/m_h > 10**-5``
 will return the particles that are in HII regions (see :ref:`extra_info_hii_regions`).
 
+FoF
+---
+
+.. _issues_fof_group_ids:
+
+*Incorrect FoF catalogues*
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For some snapshots the FoF catalogues in the ``fof`` directory are incorrect,
+due to a bug in SWIFT when combining the particles of each FoF group to
+compute the group properties. The FoF group of each particle
+(``FOFGroupIDs`` in the snapshots) is correct. Corrected catalogues are available in the ``fof_radii`` directory, which also
+contains the radius of each FoF group. The ``fof_radii`` catalogues are available
+for all snapshots, and so should always be used instead of the catalogues in the
+``fof`` directory. Snapshots affected:
+
+* ``L0200N3008/Thermal``: snapshots 105-127
+* ``L0400N3008/Thermal``: snapshots 119-127
+
+In general there is no need to use the FoF catalogues directly, as the
+properties of the host FoF group of each subhalo are also available in the
+SOAP catalogues (see :doc:`this example <../tools/examples/host_properties>`).
+
 HBT-HERONS
 ----------
 
