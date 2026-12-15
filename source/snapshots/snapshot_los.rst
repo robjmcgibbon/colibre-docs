@@ -17,8 +17,7 @@ Each simulation has a ``los`` directory with one
 The line-of-sight files can be read with swiftsimio, and
 contain all the gas fields present in the snapshots.
 
-These files are made to be used with an updated version of the
-SpecWizard (`Theuns et al. 1998
-<https://ui.adsabs.harvard.edu/abs/1998MNRAS.301..478T>`__, `Schaye et al. 2003
-<https://ui.adsabs.harvard.edu/abs/2003ApJ...596..768S>`__) code,
-please get in contact if you are interested.
+These files are made to be used with the Specwizard
+(`Arámburo-García et al. 2026
+<https://scixplorer.org/abs/2026MNRAS.553g1954A/abstract>`__) code.
+See the :doc:`tools page </tools/specwizard>` for a description.
