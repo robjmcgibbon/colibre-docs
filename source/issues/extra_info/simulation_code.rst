@@ -62,6 +62,11 @@ looped over the elements which make up the grain, instead of once. Small silicat
 grains were therefore seeded with about 0.1% of the silicate dust mass instead of
 10%. Graphite contains a single element, and so was not affected.
 
+The yield calculation also used an atomic number fraction instead of a mass
+fraction. As a result, the ratio of magnesium to iron silicates is approximately 16%
+higher than expected. This error only affects the yields from core-collapse
+supernovae, not the evolution of grains in the ISM.
+
 Transfer between grain sizes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -69,6 +74,8 @@ The mass transferred between large and small grains by shattering and coagulatio
 in a timestep was computed as :math:`m\,(e^{x} - 1)` instead of
 :math:`m\,(1 - e^{-x})`, where :math:`m` is the mass in the grain size being
 depleted, and :math:`x` is the timestep divided by the process timescale.
+The error is therefore of order :math:`m\,x^2`, which is small given the timescales
+and timesteps involved.
 
 Coagulation timescale
 ~~~~~~~~~~~~~~~~~~~~~
