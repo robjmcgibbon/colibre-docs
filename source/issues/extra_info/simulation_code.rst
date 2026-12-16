@@ -7,7 +7,8 @@ Known issues in the simulation code
 ===================================
 
 This page describes known issues in the version of the SWIFT-COLIBRE code used for
-the fiducial simulations.
+the fiducial simulations. Unless stated otherwise below, we have not been able to detect
+any non-negligible differences in test runs in which these issues were fixed.
 
 .. contents::
    :local:
@@ -46,12 +47,21 @@ Dust from AGB stars
 The AGB dust yields were set to zero immediately after the metals locked up in
 dust had been subtracted from the gas-phase yields.
 
+The impact is very small and limited to poorly resolved galaxies. This is because
+grain evolution, particularly grain growth and its balance with elemental abundances,
+strongly dominates over seeding in the ISM.
+
 Small graphite grains in CHIMES
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The dust abundance passed to CHIMES includes a boost for small grains, to account
 for their larger cross section per unit mass. This boost was not applied to small
 graphite grains.
+
+In cosmological runs this has a marginal effect on the molecular hydrogen fraction in
+galaxies, owing to the weakened contribution of small graphite grains to molecule
+formation. However, this does not appreciably change any of the molecular hydrogen
+plots we have looked at so far, or their level of observational agreement.
 
 Dust from core-collapse supernovae
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -111,6 +121,8 @@ Black hole mergers
   :math:`\boldsymbol{a}_1 + q^2 \boldsymbol{a}_2 + q\,\boldsymbol{\ell}`, but was
   :math:`\boldsymbol{a}_1 + q^2 \boldsymbol{a}_2 \, q\,\boldsymbol{\ell}`
   (evaluated separately for each component).
+  This has a minor effect only for black holes that grow predominantly through
+  mergers, and is negligible otherwise.
 * When computing the mass lost to gravitational waves, the effective spin was
   normalised by :math:`(1 + q^2)^2` instead of :math:`(1 + q)^2`.
 
@@ -119,6 +131,8 @@ Radiative efficiency
 
 * For the slim disc, the fitting formula was evaluated using the Eddington ratio
   :math:`\dot{m}` where it should have used :math:`1/\dot{m}`.
+  This delays the growth of black holes that accrete at super-Eddington rates,
+  although self-regulation quickly compensates.
 * For the thick disc, the wrong critical Eddington ratio was used when choosing
   between the two expressions for the efficiency. The value used was the one for the
   transition between the thick and thin disc states (``mdot_crit_ADAF``).
