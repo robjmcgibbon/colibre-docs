@@ -8,3 +8,6 @@ The source code is available on `GitHub <https://github.com/specwizard/specwizar
 and the package can be installed from `PyPI <https://pypi.org/project/specwizard/>`__.
 
 Examples can be found `within the project documentation <https://specwizard.readthedocs.io/en/latest/tutorials/index.html>`__
+
+To create sightlines around particular galaxies from a COLIBRE snapshot, see the
+:ref:`script described here <galaxy_sightlines>`.

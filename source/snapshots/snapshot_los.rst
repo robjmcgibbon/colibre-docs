@@ -21,3 +21,20 @@ These files are made to be used with the Specwizard
 (`Arámburo-García et al. 2026
 <https://scixplorer.org/abs/2026MNRAS.553g1954A/abstract>`__) code.
 See the :doc:`tools page </tools/specwizard>` for a description.
+
+.. _galaxy_sightlines:
+
+Sightlines around galaxies
+--------------------------
+
+The line-of-sight files described above have random positions.
+To create sightlines near particular galaxies, we provide a
+script which extracts them from a snapshot. It takes a list of SOAP
+``HaloCatalogueIndex`` values and sightline positions, and selects the same
+particles as SWIFT would have. The output can be read by Specwizard, and also
+contains the position and velocity of each galaxy, and the impact parameter.
+By default it only contains the gas fields which Specwizard needs.
+The script requires a full snapshot (not a snipshot).
+
+The script, its tests, and a description of how it works
+:download:`can be found here <make_los_file.zip>`.
