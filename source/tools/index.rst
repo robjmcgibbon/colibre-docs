@@ -42,3 +42,4 @@ common tasks.
 * :doc:`examples/merger_history`
 * :doc:`examples/descendant_fate`
 * :doc:`examples/cosmic_sfrd`
+* :doc:`examples/stacked_profiles`
