@@ -174,8 +174,42 @@ compute dark matter concentration for objects with at least 100 particles::
   >>> print(soap.spherical_overdensity_200_crit.dark_matter_concentration)
   [11.953125  9.890625  6.21875  ...  0.        0.        0.      ] dimensionless (Physical)
 
-Masking
--------
+.. _swiftsimio_soap_selection:
+
+Selecting a sample of objects
+-----------------------------
+
+Since all SOAP datasets are sorted in the same order, a sample of objects with certain
+properties can be selected by creating a boolean mask, which can then be applied to
+any other dataset in the catalogue. Here we select star-forming central galaxies
+from the catalogue opened above, and plot their stellar mass against their halo mass.
+
+.. code-block:: python
+
+   import matplotlib.pyplot as plt
+   import numpy as np
+
+   # Load the properties used for the selection
+   stellar_mass = soap.exclusive_sphere_50kpc.stellar_mass.to_physical_value("Msun")
+   sfr = soap.exclusive_sphere_50kpc.star_formation_rate.to_physical_value("Msun/yr")
+   is_central = soap.input_halos.is_central.value == 1
+
+   # Select the sample
+   mask = is_central & (stellar_mass > 1e10) & (sfr > 1)
+   print(f"Selected {np.sum(mask)} galaxies")
+
+   # Apply the mask to another SOAP dataset
+   halo_mass = soap.spherical_overdensity_200_crit.total_mass.to_physical_value("Msun")[mask]
+
+   # Plot the selected galaxies
+   fig, ax = plt.subplots()
+   ax.loglog(halo_mass, stellar_mass[mask], ".")
+   ax.set_xlabel(r"$M_{\rm 200c}$ [M$_\odot$]")
+   ax.set_ylabel(r"$M_*$ (50 pkpc) [M$_\odot$]")
+   fig.savefig("stellar_mass_halo_mass.png", dpi=200)
+
+Spatial masking
+---------------
 
 The particles in Swift snapshots are ordered in a way that allows us
 to read regions from a snapshot without reading the entire file. Given
