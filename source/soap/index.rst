@@ -14,6 +14,13 @@ been identified, they are passed to the SOAP code
 This outputs catalogues containing a large number of properties for different
 halo/galaxy definitions, as described within the following pages.
 
+.. tip:: Most users should not need to access the HBT-HERONS catalogues, as the
+         SOAP catalogues should contain everything required. The main exceptions
+         are if you need to track orphan subhalos after they have merged or
+         disrupted (these are not in SOAP), or if you are using the
+         :doc:`high cadence runs <../simulations/high_cadence>`, for which
+         there are no SOAP catalogues.
+
 .. toctree::
    :maxdepth: 1
 
@@ -32,6 +39,18 @@ halo/galaxy definitions, as described within the following pages.
           HBT-HERONS. Subhalos can be either centrals (each halo has a single central subhalo,
           and the halo centre is defined as the position of the most bound 
           particle of its central subhalo), or satellites.
+
+.. _hostless_subhalos:
+
+.. note:: Some subhalos are "hostless", meaning HBT-HERONS did not assign them to a
+          FoF group (see the `HBT-HERONS documentation
+          <https://hbt-herons.strw.leidenuniv.nl/algorithm/host_haloes/#hostless-subhaloes>`__
+          for an explanation). Hostless subhalos are treated as
+          centrals, so spherical
+          overdensity properties are computed for them.
+          They can be identified using ``soap.host_halo_index``, which is -1 for
+          hostless subhalos. The galaxies they contain would be present in
+          observations, so they should be included in samples where possible.
 
 The SOAP source code is available `on github
 <https://github.com/SWIFTSIM/SOAP>`__ and the exact git revision which

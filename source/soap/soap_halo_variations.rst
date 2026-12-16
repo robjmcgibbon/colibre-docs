@@ -5,6 +5,13 @@ SOAP calculates properties for several definitions of a halo. These various type
 give users the freedom to select the most appropriate definition for their scientific
 use case.
 
+.. tip:: For galaxy properties (e.g. stellar mass or star formation rate) we recommend
+         using ``exclusive_sphere_50kpc``. This was used for the calibration of the
+         subgrid feedback, and for the plots of galaxy properties in
+         `Schaye et al. (2026) <https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag375S>`__.
+         For halo masses use a spherical overdensity, such as
+         ``spherical_overdensity_200_crit``.
+
 .. _bound_subhalo_description:
 
 Bound subhalo

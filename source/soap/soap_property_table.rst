@@ -60,7 +60,7 @@ Input halo properties
           * **Compression:** no compression
      - basic
      - \-
-     - Whether the halo finder flagged the halo as central (1) or satellite (0).
+     - Whether the halo finder flagged the halo as central (1) or satellite (0). Hostless subhalos are flagged as central.
    * - .. dropdown:: ``input_halos.number_of_bound_particles``
 
           * **HDF5 name:** ``InputHalos/NumberOfBoundParticles``
