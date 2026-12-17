@@ -9,11 +9,11 @@ of the issues it contains.
 .. rst-class:: issues-contents
 
 * :ref:`issues_simulation_general` - Limitations of the model and problems that occurred for individual runs.
-* :ref:`issues_simulation_code` - Issues in the version of SWIFT used for the fiducial simulations.
+* :ref:`issues_simulation_code` - Issues in the version of SWIFT used for the simulations.
 * :ref:`issues_snapshots` - Missing, incorrect or limited particle properties in the snapshots.
 * :ref:`issues_fof` - Incorrect FoF group catalogues for some snapshots.
 * :ref:`issues_hbt` - Code version differences in the HBT catalogues for some runs.
-* :ref:`issues_soap` - Incorrect or missing properties in the SOAP catalogues.
+* :ref:`issues_soap` - Incorrect or missing properties in some of the SOAP catalogues.
 
 .. _issues_simulation_general:
 
@@ -48,6 +48,10 @@ injection, such dense and hot gas can artificially distort the
 observational properties of galaxies, such as their X-ray
 emission. We therefore advise to test the effect of excluding recently heated/kicked particles, which can be done
 using the particle property tracking the last time a particle was injected with feedback energy.
+Note, however, that particles near recently heated particles
+may also temporarily become very hot.
+We therefore advise to also explore the effect of excluding
+all gas with ISM-like densities.
 
 .. _issues_spurious_bh_seeding:
 
@@ -84,9 +88,11 @@ found between the two.
 Simulation (code)
 -----------------
 
-These are bugs in the version of the SWIFT-COLIBRE code used for the fiducial
+These are bugs in the version of the SWIFT-COLIBRE code used for the
 simulations. Unless stated otherwise, we have not been able to detect any
 non-negligible differences in test runs in which these issues were fixed.
+Even where the differences are not negligible for a particular observable, we have
+found them to be very small.
 These test runs are available as :ref:`variation runs <variation_bugfix_runs>`.
 
 .. contents::
@@ -102,7 +108,7 @@ BH merger criterion
 Two black holes can only merge if their relative velocity is below their mutual
 escape velocity. The relative velocity was in physical units, but the escape
 velocity was computed using the comoving separation of the black holes instead of
-the physical separation. This issue is present in both the thermal and hybrid AGN models.
+the physical separation.
 
 .. _issues_code_bh_merger_velocity:
 
@@ -111,7 +117,7 @@ Velocity of remnant after a BH merger
 
 The velocity of the remnant was computed by dividing the total momentum of the two
 black holes by the mass of the remnant after subtracting the mass lost to
-gravitational waves, instead of by the total mass before the merger. This issue is present in both the thermal and hybrid AGN models.
+gravitational waves, instead of by the total mass before the merger.
 
 .. _issues_code_agb_dust:
 
