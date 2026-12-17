@@ -151,3 +151,8 @@ div.run-dir {
 div.run-dir p {
     margin-bottom: 0;
 }
+
+/* Tighter spacing for contents lists on the known issues page */
+nav.contents.issues-contents li p {
+    margin-bottom: 0.2rem;
+}

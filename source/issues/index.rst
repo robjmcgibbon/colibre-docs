@@ -9,10 +9,17 @@ TODO: Write
 
 .. contents::
    :local:
+   :depth: 1
    :backlinks: none
+   :class: issues-contents
 
 Simulation
 ----------
+
+.. contents:: List of issues in this section
+   :local:
+   :backlinks: none
+   :class: issues-contents
 
 .. _issues_bh_satellites:
 
@@ -70,6 +77,11 @@ found between the two.
 
 Snapshots
 ---------
+
+.. contents:: List of issues in this section
+   :local:
+   :backlinks: none
+   :class: issues-contents
 
 .. _issues_z0_averaged:
 
@@ -215,6 +227,11 @@ will return the particles that are in HII regions (see :ref:`extra_info_hii_regi
 FoF
 ---
 
+.. contents:: List of issues in this section
+   :local:
+   :backlinks: none
+   :class: issues-contents
+
 .. _issues_fof_group_ids:
 
 Incorrect FoF catalogues
@@ -237,6 +254,11 @@ SOAP catalogues (see :doc:`this example <../tools/examples/host_properties>`).
 
 HBT-HERONS
 ----------
+
+.. contents:: List of issues in this section
+   :local:
+   :backlinks: none
+   :class: issues-contents
 
 .. _issues_hbt_high_cadence:
 
@@ -273,6 +295,11 @@ stored in the SOAP catalogues as ``soap.input_halos_hbtplus.track_id``.
 
 SOAP
 ----
+
+.. contents:: List of issues in this section
+   :local:
+   :backlinks: none
+   :class: issues-contents
 
 .. _issues_flow_rate_pseudo_evolution:
 
