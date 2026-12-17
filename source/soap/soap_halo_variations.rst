@@ -8,7 +8,7 @@ use case.
 .. tip:: For galaxy properties (e.g. stellar mass or star formation rate) we recommend
          using ``exclusive_sphere_50kpc``. This was used for the calibration of the
          subgrid feedback, and for the plots of galaxy properties in
-         `Schaye et al. (2026) <https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag375S>`__.
+         `Schaye et al. (2026) <https://scixplorer.org/abs/2026MNRAS.548ag375S>`__.
          For halo masses use a spherical overdensity, such as
          ``spherical_overdensity_200_crit``.
 
@@ -78,7 +78,7 @@ centred on the most bound particle, regardless of particle subhalo membership. T
 radius is either the radius at which the density reaches a certain
 target value (50 crit, 100 crit, 200 crit, 500 crit, 1000 crit, 2500
 crit, 200 mean,
-`Bryan & Norman (1998) <https://ui.adsabs.harvard.edu/abs/1998ApJ...495...80B>`__)
+`Bryan & Norman (1998) <https://scixplorer.org/abs/1998ApJ...495...80B>`__)
 or a multiple of such a radius (5xR 500 crit).
 See `Spherical overdensity calculations`_ for details about how the radii are
 calculated.

@@ -2579,10 +2579,10 @@ in maggies. Maggies are a dimensionless measure of flux defined as the
 ratio :math:`F/F_0`, where :math:`F_0=3631\mathrm{Jy}` is the flux
 corresponding to an AB magnitude of zero. Dust extinction is not
 included. These were computed using the `BC03
-<https://ui.adsabs.harvard.edu/abs/2003MNRAS.344.1000B/abstract>`_
+<https://scixplorer.org/abs/2003MNRAS.344.1000B/abstract>`_
 (GALAXEV) models convolved with the different filter bands, as used in
 the dust-free modelling of `Trayford et al. (2015)
-<https://ui.adsabs.harvard.edu/abs/2015MNRAS.452.2879T/abstract>`_.
+<https://scixplorer.org/abs/2015MNRAS.452.2879T/abstract>`_.
 
 The rest frame, absolute AB-magnitude can be computed as:
 

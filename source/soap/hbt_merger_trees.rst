@@ -17,7 +17,7 @@ HBT-HERONS merger trees
   but no object with ``TrackId = 11`` in the :math:`z = 0` catalogue.
 
 Full merger trees are provided in the form of HBT-HERONS
-`(Forouhar Moreno et al. 2025) <https://ui.adsabs.harvard.edu/abs/2025MNRAS.543.1339F>`__
+`(Forouhar Moreno et al. 2025) <https://scixplorer.org/abs/2025MNRAS.543.1339F>`__
 outputs. A more detailed description of the quantities, and additional examples,
 can be found on the
 `HBT-HERONS website. <https://hbt-herons.strw.leidenuniv.nl/>`__

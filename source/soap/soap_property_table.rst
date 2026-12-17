@@ -2375,7 +2375,7 @@ particle types except neutrinos.
 .. _footnote-2:
 
 **[2]** **The concentration** is computed using the
-method described in `Wang et al. (2024) <https://ui.adsabs.harvard.edu/abs/2024MNRAS.52710760W>`_, but using a fifth order polynomial fit to
+method described in `Wang et al. (2024) <https://scixplorer.org/abs/2024MNRAS.52710760W>`_, but using a fifth order polynomial fit to
 the R1-concentration relation for :math:`1<c<1000`. Therefore, we set a floor of 1 and
 a ceiling of 1000 for the values calculated by SOAP. This method assumes halos have
 an NFW profile, and is only calculated for the
@@ -2554,7 +2554,7 @@ Other velocity dispersion definitions can be derived from this general form. The
 
 .. _footnote-10:
 
-**[10]** **The spin parameter** is computed following `Bullock et al. (2001) <https://ui.adsabs.harvard.edu/abs/2001ApJ...555..240B>`_:
+**[10]** **The spin parameter** is computed following `Bullock et al. (2001) <https://scixplorer.org/abs/2001ApJ...555..240B>`_:
 
 .. math::
 
@@ -2602,7 +2602,7 @@ Older SOAP catalogues did not include the contribution of star particles in ``Av
 
 .. _footnote-13:
 
-**[13]** **The Compton y parameter** is computed as in `McCarthy et al. (2017) <https://ui.adsabs.harvard.edu/abs/2017MNRAS.465.2936M>`_:
+**[13]** **The Compton y parameter** is computed as in `McCarthy et al. (2017) <https://scixplorer.org/abs/2017MNRAS.465.2936M>`_:
 
 .. math::
 
@@ -2728,7 +2728,7 @@ sum of only the strictly positive values.
 
 **[25]** **Luminosities are given in the GAMA bands** and always using the same order
 as in the snapshots: u, g, r, i, z, Y, J, H, K. These are rest-frame dust-free
-AB-luminosities of the star particles. These were computed using the `Bruzual \& Charlot 2003 <https://ui.adsabs.harvard.edu/abs/2003MNRAS.344.1000B>`_
+AB-luminosities of the star particles. These were computed using the `Bruzual \& Charlot 2003 <https://scixplorer.org/abs/2003MNRAS.344.1000B>`_
 (GALAXEV) models convolved with different filter bands and interpolated in
 log-log (f(log(Z), log(age)) = log(flux)) as used in the dust-free modelling
 of Trayford et al. (2015). The luminosities are given in dimensionless
@@ -2775,7 +2775,7 @@ angular momentum is dominated by the small number of rapidly rotating particles.
 
 .. _footnote-29:
 
-**[29]** **Kappa-corot** is computed as in `Correa et al. (2017) <https://ui.adsabs.harvard.edu/abs/2017MNRAS.472L..45C>`_:
+**[29]** **Kappa-corot** is computed as in `Correa et al. (2017) <https://scixplorer.org/abs/2017MNRAS.472L..45C>`_:
 
 .. math::
 

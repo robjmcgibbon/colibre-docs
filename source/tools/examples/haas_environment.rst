@@ -3,7 +3,7 @@
 Computing Haas+ 2012 environmental measure
 ==========================================
 
-Example code for computing the environmental measure from `Haas et al. 2012 <https://ui.adsabs.harvard.edu/abs/2012MNRAS.419.2133H/>`__. Thanks to Victor for providing this code.
+Example code for computing the environmental measure from `Haas et al. 2012 <https://scixplorer.org/abs/2012MNRAS.419.2133H/>`__. Thanks to Victor for providing this code.
 
 .. code-block:: python
 

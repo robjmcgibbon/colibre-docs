@@ -3,8 +3,8 @@ Welcome to the COLIBRE documentation
 
 This service provides documentation of the `COLIBRE
 simulations <https://colibre.strw.leidenuniv.nl/>`__ described in
-`Schaye et al (2026) <https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag375S>`__
-and `Chaikin et al (2026) <https://ui.adsabs.harvard.edu/abs/2026MNRAS.548ag300C>`__.
+`Schaye et al (2026) <https://scixplorer.org/abs/2026MNRAS.548ag375S>`__
+and `Chaikin et al (2026) <https://scixplorer.org/abs/2026MNRAS.548ag300C>`__.
 
 Everyone using the simulation data is expected to abide by the :download:`COLIBRE collaboration and publication policies <_static/colibre_policies.pdf>`.
 
@@ -20,11 +20,11 @@ The following data products are available:
   * :doc:`Halo catalogues and merger trees <soap/index>` generated using the `HBT-HERONS
     <https://hbt-herons.strw.leidenuniv.nl/>`__ halo finder (`Forouhar
     Moreno et al. 2025
-    <https://ui.adsabs.harvard.edu/abs/2025arXiv250206932F/abstract>`__)
+    <https://scixplorer.org/abs/2025arXiv250206932F/abstract>`__)
     with a wide range of halo properties computed using the `SOAP
     <https://github.com/SWIFTSIM/SOAP>`__
     post-processing tool (`McGibbon et al. 2025
-    <https://ui.adsabs.harvard.edu/abs/2025JOSS...10.8252M/abstract>`__).
+    <https://scixplorer.org/abs/2025JOSS...10.8252M/abstract>`__).
   * :doc:`power_spectra/index` of different matter components.
 
 See the links in the side bar on the left for full descriptions

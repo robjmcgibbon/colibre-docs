@@ -6,11 +6,11 @@ particles based on their spatial and dynamical properties. There are multiple
 methods for doing this, but within the
 COLIBRE simulations structure is identified
 using the HBT-HERONS subhalo finder
-`(Forouhar Moreno et al. 2025). <https://ui.adsabs.harvard.edu/abs/2025MNRAS.543.1339F>`__
+`(Forouhar Moreno et al. 2025). <https://scixplorer.org/abs/2025MNRAS.543.1339F>`__
 
 Once the centres of subhalos and the particles bound to each one have
 been identified, they are passed to the SOAP code
-`(McGibbon et al. 2025) <https://ui.adsabs.harvard.edu/abs/2025JOSS...10.8252M>`__.
+`(McGibbon et al. 2025) <https://scixplorer.org/abs/2025JOSS...10.8252M>`__.
 This outputs catalogues containing a large number of properties for different
 halo/galaxy definitions, as described within the following pages.
 
