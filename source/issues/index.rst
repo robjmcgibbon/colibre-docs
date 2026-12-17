@@ -1,22 +1,29 @@
 Known issues
 ============
 
-This page tracks known technical issues related to the data products.
+This page tracks known issues related to the simulation and data products.
 It will be updated as new issues are discovered.
+The issues are grouped into the sections below. Each section begins with a list
+of the issues it contains.
 
-Major issues, which are those most likely to affect scientific results, are
-shown in full. Minor issues are in italics in the list below and are collapsed;
-click on a title to show the description.
+.. rst-class:: issues-contents
 
-.. An issue with an italic title is minor, and is rendered as a dropdown
-   (see MinorIssueDropdowns in conf.py).
+* :ref:`issues_simulation_general` - Limitations of the model and problems that occurred for individual runs.
+* :ref:`issues_simulation_code` - Issues in the version of SWIFT used for the fiducial simulations.
+* :ref:`issues_snapshots` - Missing, incorrect or limited particle properties in the snapshots.
+* :ref:`issues_fof` - Incorrect FoF group catalogues for some snapshots.
+* :ref:`issues_hbt` - Code version differences in the HBT catalogues for some runs.
+* :ref:`issues_soap` - Incorrect or missing properties in the SOAP catalogues.
+
+.. _issues_simulation_general:
+
+Simulation (general)
+--------------------
 
 .. contents::
    :local:
    :backlinks: none
-
-Simulation
-----------
+   :class: issues-contents
 
 .. _issues_bh_satellites:
 
@@ -27,8 +34,8 @@ For computational efficiency reasons, black hole particles are only repositioned
 
 .. _issues_agn_heating:
 
-Heating by feedback
-~~~~~~~~~~~~~~~~~~~
+Particles recently heated by feedback
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 AGN and SN feedback is implemented by heating/kicking particles to very high temperatures/velocities,
 which is necessary to overcome numerical overcooling. Because the gas particles subject
@@ -44,8 +51,8 @@ using the particle property tracking the last time a particle was injected with 
 
 .. _issues_spurious_bh_seeding:
 
-*Spurious black hole seeding*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Spurious black hole seeding
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In the L200m6 simulation a single friends-of-friends black hole seeding pass
 at :math:`a = 0.820801` (:math:`z \approx 0.218`) produced roughly
@@ -62,8 +69,8 @@ through accretion or mergers.
 As a result global black hole scaling relations for this run
 (e.g. the black hole mass - stellar mass relation) are unaffected.
 
-*Run restarted from snapshot*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Run restarted from snapshot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The L200m6 DMO run experienced a disk failure at :math:`z \approx 0.22` and was
 restarted from the most recent snapshot. This restart introduced minor
@@ -72,13 +79,178 @@ To quantify the effect of the restart, the L100m6 DMO run was restarted from the
 snapshot and compared with the uninterrupted run, with negligible differences
 found between the two.
 
+.. _issues_simulation_code:
+
+Simulation (code)
+-----------------
+
+These are bugs in the version of the SWIFT-COLIBRE code used for the fiducial
+simulations. Unless stated otherwise, we have not been able to detect any
+non-negligible differences in test runs in which these issues were fixed.
+These test runs are available as :ref:`variation runs <variation_bugfix_runs>`.
+
+.. contents::
+   :local:
+   :backlinks: none
+   :class: issues-contents
+
+.. _issues_code_bh_merger_criterion:
+
+BH merger criterion
+~~~~~~~~~~~~~~~~~~~
+
+Two black holes can only merge if their relative velocity is below their mutual
+escape velocity. The relative velocity was in physical units, but the escape
+velocity was computed using the comoving separation of the black holes instead of
+the physical separation. This issue is present in both the thermal and hybrid AGN models.
+
+.. _issues_code_bh_merger_velocity:
+
+Velocity of remnant after a BH merger
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The velocity of the remnant was computed by dividing the total momentum of the two
+black holes by the mass of the remnant after subtracting the mass lost to
+gravitational waves, instead of by the total mass before the merger. This issue is present in both the thermal and hybrid AGN models.
+
+.. _issues_code_agb_dust:
+
+Dust yield from AGB stars
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The AGB dust yields were set to zero immediately after the metals locked up in
+dust had been subtracted from the gas-phase yields.
+
+The impact is very small and limited to poorly resolved galaxies. This is because
+grain evolution, particularly grain growth and its balance with elemental abundances,
+strongly dominates over seeding in the ISM.
+
+.. _issues_code_graphite_chimes:
+
+Treatment of small graphite dust grains in CHIMES
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The dust abundance passed to CHIMES includes a boost for small grains, to account
+for their larger cross section per unit mass. This boost was not applied to small
+graphite grains.
+
+In cosmological runs this has a marginal effect on the molecular hydrogen fraction in
+galaxies, owing to the weakened contribution of small graphite grains to molecule
+formation. However, this does not appreciably change any of the molecular hydrogen
+plots we have looked at so far, or their level of observational agreement.
+
+.. _issues_code_ccsn_dust:
+
+Dust from core-collapse supernovae
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dust from supernovae should be seeded with 90% of the mass in large grains and 10%
+in small grains. For silicates these fractions were applied repeatedly, as the code
+looped over the elements which make up the grain, instead of once. Small silicate
+grains were therefore seeded with about 0.1% of the silicate dust mass instead of
+10%. Graphite contains a single element, and so was not affected.
+
+The yield calculation also used an atomic number fraction instead of a mass
+fraction. As a result, the ratio of magnesium to iron silicates is approximately 16%
+higher than expected. This error only affects the yields from core-collapse
+supernovae, not the evolution of grains in the ISM.
+
+.. _issues_code_grain_transfer:
+
+Mass transfer between dust grain sizes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The mass transferred between large and small grains by shattering and coagulation
+in a timestep was computed as :math:`m\,(e^{x} - 1)` instead of
+:math:`m\,(1 - e^{-x})`, where :math:`m` is the mass in the grain size being
+depleted, and :math:`x` is the timestep divided by the process timescale.
+The error is therefore of order :math:`m\,x^2`, which is small given the timescales
+and timesteps involved.
+
+.. _issues_code_coagulation_timescale:
+
+Dust coagulation timescale
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A velocity factor in the coagulation timescale was inverted, which made the
+timescale a factor of 4 longer than intended. In the bugfix runs the parameter
+``DustEvolution:coagulation_timescale_norm_prefactor`` was increased by a factor of
+4 to keep the calibrated timescale, so they have the same coagulation timescale as
+the fiducial runs.
+
+.. _issues_code_hii_luminosity:
+
+Ionising luminosity for HII regions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The HII region around a young star particle is rebuilt every 2 Myr. The ionising
+luminosity used was the average over the interval since the previous rebuild,
+instead of the average over the upcoming 2 Myr. For the first build this interval
+has zero length, so the luminosity was zero and star particles had no HII region
+for approximately the first 2 Myr after they formed.
+
+.. _issues_code_hybrid_bh_mergers:
+
+Black hole mergers in hybrid AGN runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* When computing the spin of the remnant, the term for the orbital angular momentum
+  :math:`\boldsymbol{\ell}` was multiplied by the spin of the secondary instead of
+  being added to it. For a mass ratio :math:`q` the numerator should be
+  :math:`\boldsymbol{a}_1 + q^2 \boldsymbol{a}_2 + q\,\boldsymbol{\ell}`, but was
+  :math:`\boldsymbol{a}_1 + q^2 \boldsymbol{a}_2 \, q\,\boldsymbol{\ell}`
+  (evaluated separately for each component).
+  This has a minor effect only for black holes that grow predominantly through
+  mergers, and is negligible otherwise.
+* When computing the mass lost to gravitational waves, the effective spin was
+  normalised by :math:`(1 + q^2)^2` instead of :math:`(1 + q)^2`.
+
+.. _issues_code_hybrid_efficiency:
+
+Radiative efficiency in hybrid AGN runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* For the slim disc, the fitting formula was evaluated using the Eddington ratio
+  :math:`\dot{m}` where it should have used :math:`1/\dot{m}`.
+  This delays the growth of black holes that accrete at super-Eddington rates,
+  although self-regulation quickly compensates.
+* For the thick disc, the wrong critical Eddington ratio was used when choosing
+  between the two expressions for the efficiency. The value used was the one for the
+  transition between the thick and thin disc states (``mdot_crit_ADAF``).
+
+.. _issues_code_hybrid_thermal_energy:
+
+Thermal feedback energy in hybrid AGN runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The energy available for thermal feedback was the sum of the contributions from
+radiation and winds in all accretion states. Only radiation should be used in the
+thin disc state, and only winds in the thick and slim disc states.
+
+.. _issues_code_hybrid_accretion_disc:
+
+Subgrid accretion disc in hybrid AGN runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* The warp radius of the slim disc used :math:`(H/R)^{-1}` instead of
+  :math:`(H/R)^{-2}`, where :math:`H/R` is the aspect ratio of the disc.
+* The angular momentum within the warp radius was a factor of 2 too large for the
+  thick and slim discs.
+
+.. _issues_snapshots:
+
 Snapshots
 ---------
 
+.. contents::
+   :local:
+   :backlinks: none
+   :class: issues-contents
+
 .. _issues_z0_averaged:
 
-No z=0 averaged quantities
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+No z=0 time averaged quantities
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Time averaged quantities (SFRs and BH accretion rates) are missing for the z=0 snapshot.
 
@@ -95,8 +267,8 @@ Runs affected:
 
 .. _issues_overflow_progenitor_id:
 
-*Overflow in progenitor IDs*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Overflow in progenitor IDs
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For some runs the field ``ProgenitorParticleIDs`` was initialised with values that overflowed for some particles.
 
@@ -113,8 +285,8 @@ Runs affected:
 
 .. _issues_star_split_data:
 
-*Missing splitting information for star particles*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Missing splitting information for star particles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When a gas particle was converted into a star particle the particle splitting
 information was not copied over. Therefore ``ProgenitorParticleIDs``,
@@ -123,8 +295,8 @@ during the simulation.
 
 .. _issues_untrackable_splits:
 
-*Untrackable splits*
-~~~~~~~~~~~~~~~~~~~~
+Untrackable particle splits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For some runs the information that is used to track particle splits
 could only accommodate up to 64 splits.
@@ -147,8 +319,8 @@ The following runs have a small number of particles with > 255 splits:
 
 .. _issues_kicked_particles_tracer:
 
-*Kicked particles tracer*
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Kicked particles tracer
+~~~~~~~~~~~~~~~~~~~~~~~
 
 The jet-related tracer recording BH IDs that kicked particles
 had a maximum value of 127.
@@ -163,8 +335,8 @@ Runs affected:
 
 .. _issues_z0_negative:
 
-*Negative time averaged quantities*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Negative time averaged quantities
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The time averaged SFRs and BH accretion rates can be negative for a small number of particles.
 This was due to a bug in how the averaging variable was initialised for timesteps straddling the start of the recording window.
@@ -174,8 +346,8 @@ Any negative values should be set to zero.
 
 .. _issues_averaged_window:
 
-*Averaging window for closely spaced snapshots*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Averaging window for closely spaced snapshots
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The time averaged SFRs and BH accretion rates are normally averaged over the
 100 Myr (index 0) and 10 Myr (index 1) windows preceding each snapshot.
@@ -188,8 +360,8 @@ over 25 Myr rather than 100 Myr.
 
 .. _issues_averaged_split:
 
-*Quantities not divided between split particles*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Quantities not divided between split particles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When a gas particle is split during the averaging window, the accumulated
 SFR is not divided between the two resulting particles. Both particles therefore
@@ -201,8 +373,8 @@ is split, so both resulting particles inherit the full value of the parent.
 
 .. _issues_hii_regions:
 
-*HII region flag*
-~~~~~~~~~~~~~~~~~
+HII region flag
+~~~~~~~~~~~~~~~
 
 Gas particles have a property called ``HIIregionsEndTime``.
 This value can be useful since if it is not equal to -1 then the particle
@@ -216,13 +388,20 @@ from certain runs, and is only available for low redshift outputs of other runs.
 However, selecting particles with ``HI/H == 0`` and ``density/m_h > 10**-5``
 will return the particles that are in HII regions (see :ref:`extra_info_hii_regions`).
 
+.. _issues_fof:
+
 FoF
 ---
 
+.. contents::
+   :local:
+   :backlinks: none
+   :class: issues-contents
+
 .. _issues_fof_group_ids:
 
-*Incorrect FoF catalogues*
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Incorrect FoF catalogues
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 For some snapshots the FoF catalogues in the ``fof`` directory are incorrect,
 due to a bug in SWIFT when combining the particles of each FoF group to
@@ -239,13 +418,20 @@ In general there is no need to use the FoF catalogues directly, as the
 properties of the host FoF group of each subhalo are also available in the
 SOAP catalogues (see :doc:`this example <../tools/examples/host_properties>`).
 
+.. _issues_hbt:
+
 HBT-HERONS
 ----------
 
+.. contents::
+   :local:
+   :backlinks: none
+   :class: issues-contents
+
 .. _issues_hbt_high_cadence:
 
-*High cadence runs*
-~~~~~~~~~~~~~~~~~~~
+High cadence runs
+~~~~~~~~~~~~~~~~~
 
 The HBT catalogues for the high cadence runs were created using an older version
 of the HBT code. This is because we needed to delete the snapshots of the runs as
@@ -266,8 +452,8 @@ new version of HBT-HERONS. This has the following minor effects:
 
 .. _issues_hbt_soap_index:
 
-*Missing SOAPIndex*
-~~~~~~~~~~~~~~~~~~~
+Missing SOAPIndex
+~~~~~~~~~~~~~~~~~
 
 The ``Subhalos/SOAPIndex`` dataset, which gives the index of each subhalo in the
 corresponding SOAP catalogue, was added to the sorted HBT-HERONS catalogues after
@@ -275,8 +461,15 @@ most of the runs had been processed. It is therefore missing from most of the so
 catalogues. In these cases the catalogues can be linked using ``TrackId``, which is
 stored in the SOAP catalogues as ``soap.input_halos_hbtplus.track_id``.
 
+.. _issues_soap:
+
 SOAP
 ----
+
+.. contents::
+   :local:
+   :backlinks: none
+   :class: issues-contents
 
 .. _issues_flow_rate_pseudo_evolution:
 
@@ -311,8 +504,8 @@ description of these properties. The updated version reads "Logarithmic sum of
 the diffuse oxygen over hydrogen ratio of gas, weighted by the atomic hydrogen
 mass." (or "molecular hydrogen mass" for the H2 weighted properties).
 
-*Missing hybrid AGN feedback quantities*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Missing hybrid AGN feedback quantities
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The SOAP catalogues for runs with hybrid AGN feedback
 :ref:`have some additional properties <soap_hybrid_properties>` not present in
@@ -322,8 +515,8 @@ will be added in the future. Runs affected:
 
 * ``L0100N1504/Hybrid``: snapshots 110-118, 120-122, 124
 
-*Missing descendant track id*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Missing descendant track id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The SOAP catalogues contain the property ``soap.descendant_index`` which gives
 the index for the descendant of each subhalo. For some SOAP catalogues these
@@ -332,8 +525,8 @@ values are missing. They are available in the additional
 
 .. _issues_descendant_merger_info:
 
-*Descendant index only follows the main branch*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Descendant index only follows the main branch
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In old SOAP catalogues ``soap.descendant_index`` only points to the
 subhalo with the same ``TrackId`` in the next snapshot, and is -1 if that
@@ -347,8 +540,8 @@ the existing catalogues in the additional
 
 .. _issues_progenitor_descendant_index_order:
 
-*Incorrect progenitor and descendant indices for some snapshots*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Incorrect progenitor and descendant indices for some snapshots
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To compute ``soap.progenitor_index`` and ``soap.descendant_index``, SOAP
 reconstructs the order of the subhalos in the SOAP catalogue of the
@@ -366,8 +559,8 @@ Alternatively, the ``TrackId`` can be used to match subhalos between snapshots.
 
 .. _issues_averaged_sfr_stars:
 
-*Averaged star formation rates missing star particle contribution*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Averaged star formation rates missing star particle contribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The SOAP property ``AveragedStarFormationRate`` was originally computed by summing
 the ``AveragedStarFormationRates`` of the gas particles only. This misses the
@@ -383,8 +576,8 @@ The size of this effect is shown in :ref:`extra_info_avg_sfr_stars`.
 
 .. _issues_so_spin_parameter:
 
-*Spin parameter normalisation for spherical overdensities*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Spin parameter normalisation for spherical overdensities
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The SOAP property ``SpinParameter`` follows the definition of
 :ref:`Bullock et al. (2001) <footnote-10>`, which normalises the angular momentum
@@ -407,8 +600,8 @@ Values from older catalogues can be corrected by rescaling as
 where :math:`v_{\rm{}max}`, :math:`M_{\rm{}SO}` and :math:`R_{\rm{}SO}` are the
 ``MaximumCircularVelocity``, ``TotalMass`` and ``SORadius`` of the same SO aperture.
 
-*Missing energies for DMO runs*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Missing energies for DMO runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The properties ``soap.bound_subhalo.kinetic_energy_total`` and
 ``soap.bound_subhalo.potential_energy_total`` were originally only computed
@@ -417,8 +610,8 @@ catalogues of most DMO runs. These will be added in the future.
 
 .. _issues_overflow_snapshotindexoflastisolation:
 
-*Overflow in SnapshotIndexOfLastIsolation*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Overflow in SnapshotIndexOfLastIsolation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The field ``soap.input_halos_hbtplus.snapshot_of_last_isolation`` gives the
 latest snapshot when this subhalo was a central. It should be -1 if the subhalo
