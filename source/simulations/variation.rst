@@ -721,11 +721,17 @@ Additional variations
      - ❌
      - ✅
 
+.. _variation_bugfix_runs:
+
 Known issues fixed
 ------------------
 
-These runs use the fiducial thermal and hybrid AGN models, but with bugs in the simulation code fixed.
-They can be compared with the fiducial ``Thermal`` or ``Hybrid`` run of the same box size and
+These runs use the fiducial thermal and hybrid AGN models,
+but with bugs in the simulation code fixed
+(see the :ref:`known issues page <issues_simulation_code>` for a
+description of the bugs).
+They can be compared with the fiducial ``Thermal`` or ``Hybrid`` run
+of the same box size and
 resolution to check whether the bugs affect your own application.
 
 .. list-table::
